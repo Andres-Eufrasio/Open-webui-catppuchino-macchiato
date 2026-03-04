@@ -1,0 +1,332 @@
+@-moz-document domain("localhost:3000") {
+  :root {
+    --color-gray-950:   #1e2030;
+    --color-gray-900:   #24273a;
+    --color-gray-850:   #24273a;
+    --color-gray-800:   #363a4f;
+    --color-gray-700:   #494d64;
+    --color-gray-600:   #5b6078;
+    --color-gray-500:   #9f9f9f;
+    --color-gray-400:   #8087a2;
+    --color-gray-300:   #939ab7;
+    --color-gray-200:   #a5adcb;
+    --color-gray-100:   #b8c0e0;
+    --color-gray-50:    #cad3f5;
+  }
+
+  /* ── Scrollbars ──────────────────────────── */
+  * {
+    scrollbar-color: #494d64 #1e2030;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #1e2030; }
+  ::-webkit-scrollbar-thumb { background: #494d64; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5b6078; }
+
+  /* ── Base ────────────────────────────────── */
+  body {
+    background-color: #24273a !important;
+    color: #cad3f5 !important;
+  }
+
+  ::selection {
+    background-color: #494d64;
+    color: #cad3f5;
+  }
+
+  a { color: #b8c0e0; text-decoration: none; }
+  a:hover { color: #cad3f5; }
+
+  hr, [class*="divider"] {
+    border-color: #363a4f !important;
+    opacity: 1;
+  }
+
+  /* ── Sidebar / Nav ───────────────────────── */
+  nav,
+  aside,
+  [class*="sidebar"],
+  [class*="Sidebar"],
+  [id*="sidebar"] {
+    background-color: #24273a !important;
+    border-color: #363a4f !important;
+    color: #b8c0e0;
+  }
+
+  nav a, nav button,
+  aside a, aside button,
+  [class*="sidebar"] a,
+  [class*="sidebar"] button {
+    color: #f4f6ff;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  nav a:hover, nav button:hover,
+  aside a:hover, aside button:hover,
+  [class*="sidebar"] a:hover,
+  [class*="sidebar"] button:hover {
+    background-color: #363a4f !important;
+    color: #cad3f5 !important;
+  }
+
+  nav a.active, nav button.active,
+  nav a[aria-current], nav button[aria-current],
+  [class*="sidebar"] a.active,
+  [class*="sidebar"] button.active,
+  [class*="sidebar"] a[aria-current],
+  [class*="sidebar"] button[aria-current] {
+    background-color: #363a4f !important;
+    color: #cad3f5 !important;
+    border-left: 2px solid #5b6078;
+  }
+
+  /* ── Header ──────────────────────────────── */
+  header,
+  [class*="navbar"],
+  [class*="topbar"],
+  [class*="header"] {
+    background-color: transparent !important;
+    border-bottom: 1px solid #363a4f !important;
+    color: #cad3f5;
+  }
+
+  /* ── Chat area ───────────────────────────── */
+  main,
+  [class*="chat-container"],
+  [class*="messages"] {
+    background-color: #24273a !important;
+  }
+ul[role="log"] {
+  padding-top: 10px !important;
+}
+
+
+
+  [class*="message"][class*="user"],
+  [class*="human"] {
+    background-color: transparent !important;
+    border-radius: 12px;
+    color: #cad3f5;
+  }
+
+  [class*="message"][class*="assistant"],
+  [class*="bot"] {
+    background-color: transparent !important;
+    color: #cad3f5;
+  }
+
+  /* ── Inputs ──────────────────────────────── */
+  textarea,
+  input[type="text"],
+  input[type="search"],
+  [class*="input"],
+  [class*="prompt"] {
+    background-color: #1e2030 !important;
+    
+    color: #cad3f5 !important;
+    border-radius: 10px !important;
+    transition: border-color 0.2s ease;
+  }
+
+  textarea:focus,
+  input[type="text"]:focus,
+  input[type="search"]:focus,
+  [class*="input"]:focus,
+  [class*="prompt"]:focus {
+    border-color: #8087a2 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  textarea::placeholder,
+  input::placeholder {
+    color: #5b6078 !important;
+  }
+
+  /* ── Buttons ─────────────────────────────── */
+  button, [role="button"] {
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  button[type="submit"],
+  [class*="send"],
+  [class*="primary"] {
+    color: #cad3f5 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    box-shadow: none !important;
+  }
+
+  button[type="submit"],
+  button[aria-label="voice mode" i],
+  [id="send-message-button"]
+   {
+    background-color: #24273a  !important;
+    color: #d1ecff!important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    box-shadow: none !important;
+  }
+
+  button[type="submit"]:hover,
+  [class*="send"]:hover,
+  [class*="primary"]:hover {
+    transform: none;
+    box-shadow: none !important;
+  }
+
+  button:not([type="submit"]):not([class*="primary"]),
+  [class*="ghost"] {
+    color: #c7d5ff !important;
+  }
+
+  button:not([type="submit"]):not([class*="primary"]):hover,
+  [class*="ghost"]:hover {
+    background-color: #363a4f !important;
+    color: #040404 !important;
+  }
+
+  /* ── Dropdowns / Menus ───────────────────── */
+  [role="menu"],
+  [role="listbox"],
+  [class*="dropdown"],
+  [class*="popover"] {
+    background-color: #1e2030 !important;
+    border: 1px solid #363a4f !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(24, 25, 38, 0.6) !important;
+  }
+
+  [role="menuitem"],
+  [role="option"],
+  [role="menu"] li,
+  [role="listbox"] li {
+    color: #8087a2 !important;
+    border-radius: 6px;
+  }
+
+  [role="menuitem"]:hover,
+  [role="option"]:hover,
+  [role="menu"] li:hover,
+  [role="listbox"] li:hover {
+    background-color: #363a4f !important;
+    color: #cad3f5 !important;
+  }
+
+  [aria-selected="true"] {
+    background-color: #363a4f !important;
+    color: #cad3f5 !important;
+  }
+
+  /* ── Modals ──────────────────────────────── */
+  [role="dialog"],
+  [class*="modal"] {
+    background-color: #24273a !important;
+    border: 1px solid #363a4f !important;
+    border-radius: 14px !important;
+    box-shadow: 0 24px 64px rgba(24, 25, 38, 0.8) !important;
+    color: #cad3f5;
+  }
+
+  [class*="overlay"],
+  [class*="backdrop"] {
+    background-color: rgba(24, 25, 38, 0.7) !important;
+  }
+
+  /* ── Code blocks ─────────────────────────── */
+  pre,
+  code,
+  [class*="code-block"],
+  [class*="codeBlock"] {
+    background-color: #17224d !important;
+    border: 1px solid #363a4f !important;
+    border-radius: 8px !important;
+    color: #b8c0e0 !important;
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace !important;
+  }
+
+  [class*="code-header"],
+  [class*="codeHeader"] {
+    background-color: #1e2030 !important;
+    border-bottom: 1px solid #363a4f !important;
+    color: #6e738d !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  :not(pre) > code {
+    background-color: #363a4f !important;
+    color: #b8c0e0 !important;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.875em;
+  }
+
+  /* ── Syntax highlighting (desaturated) ───── */
+  .token.keyword,  .hljs-keyword  { color: #939ab7 !important; }
+  .token.string,   .hljs-string   { color: #b8c0e0 !important; }
+  .token.number,   .hljs-number   { color: #a5adcb !important; }
+  .token.comment,  .hljs-comment  { color: #5b6078 !important; font-style: italic; }
+  .token.function, .hljs-function { color: #cad3f5 !important; }
+  .token.variable, .hljs-variable { color: #b8c0e0 !important; }
+  .token.operator, .hljs-operator { color: #8087a2 !important; }
+  .token.type,     .hljs-type     { color: #939ab7 !important; }
+  .token.tag,      .hljs-tag      { color: #6e738d !important; }
+
+  /* ── Misc components ─────────────────────── */
+  [class*="model"],
+  [class*="badge"] {
+    background-color: #363a4f !important;
+    color: #8087a2 !important;
+    border-radius: 6px;
+  }
+
+  [role="tooltip"],
+  [class*="tooltip"] {
+    background-color: #1e2030 !important;
+    border: 1px solid #363a4f !important;
+    color: #b8c0e0 !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem;
+  }
+
+  [role="switch"][aria-checked="true"],
+  input[type="checkbox"]:checked {
+    background-color: #5b6078 !important;
+    border-color: #5b6078 !important;
+  }
+
+  input[type="range"] { accent-color: #5b6078; }
+
+  /* ── Active conversation ─────────────────── */
+  [class*="active"][class*="conversation"],
+  [class*="selected"][class*="chat"] {
+    border-left: 2px solid #5b6078 !important;
+    background-color: #363a4f !important;
+    background-image: none !important;
+  }
+
+  /* ── Skeleton loader ─────────────────────── */
+  @keyframes owui-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  [class*="skeleton"],
+  [class*="loading"] {
+    background-image: linear-gradient(90deg, #363a4f, #494d64, #363a4f) !important;
+    background-size: 200% 100% !important;
+    animation: owui-shimmer 1.5s infinite;
+  }
+
+  /* ── Focus rings ─────────────────────────── */
+  *:focus-visible {
+    outline-offset: 2px !important;
+  }
+}
+
+}
